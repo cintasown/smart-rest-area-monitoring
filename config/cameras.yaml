@@ -1,0 +1,30 @@
+cameras:
+  camera_1:
+    name: "Area Terlarang - Zona A"
+    source: 0
+    source_type: usb
+    profile: restricted_area
+    roi:
+      polygon: []
+    alert:
+      cooldown_seconds: 10
+
+  camera_2:
+    name: "Area Terlarang - Zona B"
+    source: 1
+    source_type: usb
+    profile: restricted_area
+    roi:
+      polygon: []
+    alert:
+      cooldown_seconds: 10
+
+  camera_3:
+    name: "Area Terlarang - Zona C"
+    source: 2
+    source_type: usb
+    profile: restricted_area
+    roi:
+      polygon: []
+    alert:
+      cooldown_seconds: 10

@@ -1,0 +1,38 @@
+profiles:
+  restricted_area:
+    detection:
+      enabled: true
+      model: "yolov8n.pt"
+      classes: [0]          # 0 = person (COCO)
+      conf_threshold: 0.5
+    tracking:
+      enabled: false
+    behavior:
+      enabled: false
+
+  parking_behavior:
+    detection:
+      enabled: true
+      model: "yolov8m.pt"
+      classes: [0, 2, 3, 5, 7]   # person + car/motorcycle/bus/truck
+      conf_threshold: 0.4
+    tracking:
+      enabled: true
+      algorithm: bytetrack
+    behavior:
+      enabled: true
+      rules: [loitering, vehicle_approach, vehicle_switching]
+    risk:
+      enabled: true
+      weights:
+        loitering: 20
+        vehicle_approach: 15
+        vehicle_switching: 25
+        peeking: 20
+        door_window_interaction: 30
+        object_handling: 35
+      thresholds:
+        low: 30
+        medium: 50
+        high: 70
+        critical: 85
